@@ -1,0 +1,414 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Portfolio page and the four apps it links to",
+    "locale": "en",
+    "output": "architecture.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/Bamaboy101/bamaboy101",
+      "revision": "28753ca9cc65f77e438d4d59644bdf17c64fe524"
+    }
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 4,
+    "gapX": 100,
+    "gapY": 30
+  },
+  "components": [
+    {
+      "id": "visitor",
+      "type": "external",
+      "label": "Visitor",
+      "sublabel": "Web browser",
+      "icon": "person",
+      "sources": [
+        {
+          "path": "index.html",
+          "line": 86,
+          "end_line": 86
+        }
+      ],
+      "row": 0,
+      "col": 0
+    },
+    {
+      "id": "portfolio",
+      "type": "frontend",
+      "label": "Portfolio page",
+      "sublabel": "index.html and README.md",
+      "sources": [
+        {
+          "path": "index.html",
+          "line": 30,
+          "end_line": 34
+        },
+        {
+          "path": "README.md",
+          "line": 5,
+          "end_line": 10
+        }
+      ],
+      "row": 1,
+      "col": 0
+    },
+    {
+      "id": "marketmesh",
+      "type": "frontend",
+      "label": "MarketMesh AI",
+      "sublabel": "Watchlist and signals",
+      "sources": [
+        {
+          "path": "index.html",
+          "line": 36,
+          "end_line": 46
+        },
+        {
+          "path": "README.md",
+          "line": 7,
+          "end_line": 7
+        }
+      ],
+      "row": 0,
+      "col": 1
+    },
+    {
+      "id": "agentguard",
+      "type": "frontend",
+      "label": "AgentGuard AI",
+      "sublabel": "Agent incident tracking",
+      "sources": [
+        {
+          "path": "index.html",
+          "line": 48,
+          "end_line": 58
+        },
+        {
+          "path": "README.md",
+          "line": 8,
+          "end_line": 8
+        }
+      ],
+      "row": 1,
+      "col": 1
+    },
+    {
+      "id": "actionflow",
+      "type": "frontend",
+      "label": "ActionFlow AI",
+      "sublabel": "Text and PDF to actions",
+      "sources": [
+        {
+          "path": "index.html",
+          "line": 60,
+          "end_line": 70
+        },
+        {
+          "path": "README.md",
+          "line": 9,
+          "end_line": 9
+        }
+      ],
+      "row": 2,
+      "col": 1
+    },
+    {
+      "id": "businessflow",
+      "type": "frontend",
+      "label": "BusinessFlow AI",
+      "sublabel": "Inquiry draft replies",
+      "sources": [
+        {
+          "path": "index.html",
+          "line": 72,
+          "end_line": 82
+        },
+        {
+          "path": "README.md",
+          "line": 10,
+          "end_line": 10
+        }
+      ],
+      "row": 3,
+      "col": 1
+    },
+    {
+      "id": "repos",
+      "type": "external",
+      "label": "App source repos",
+      "sublabel": "Four on GitHub",
+      "sources": [
+        {
+          "path": "index.html",
+          "line": 44,
+          "end_line": 44
+        },
+        {
+          "path": "index.html",
+          "line": 56,
+          "end_line": 56
+        },
+        {
+          "path": "index.html",
+          "line": 80,
+          "end_line": 80
+        }
+      ],
+      "row": 3,
+      "col": 0
+    },
+    {
+      "id": "workers",
+      "type": "backend",
+      "label": "Cloudflare Workers",
+      "sublabel": "Hono API, one per app",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 23,
+          "end_line": 23
+        }
+      ],
+      "row": 1,
+      "col": 2
+    },
+    {
+      "id": "d1",
+      "type": "database",
+      "label": "Cloudflare D1",
+      "sublabel": "One database per app",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 24,
+          "end_line": 24
+        }
+      ],
+      "row": 1,
+      "col": 3
+    },
+    {
+      "id": "binance",
+      "type": "external",
+      "label": "Binance public API",
+      "sublabel": "Market candles",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 19,
+          "end_line": 19
+        },
+        {
+          "path": "index.html",
+          "line": 41,
+          "end_line": 41
+        }
+      ],
+      "row": 0,
+      "col": 3
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Live apps",
+      "wraps": [
+        "marketmesh",
+        "agentguard",
+        "actionflow",
+        "businessflow"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Backend as the portfolio describes it",
+      "wraps": [
+        "workers",
+        "d1"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "open",
+      "from": "visitor",
+      "to": "portfolio",
+      "label": "Opens",
+      "variant": "emphasis",
+      "citations": [
+        {
+          "path": "index.html",
+          "line": 86,
+          "end_line": 86
+        }
+      ]
+    },
+    {
+      "id": "live_marketmesh",
+      "from": "portfolio",
+      "to": "marketmesh",
+      "variant": "emphasis",
+      "citations": [
+        {
+          "path": "index.html",
+          "line": 43,
+          "end_line": 43
+        }
+      ],
+      "label": "Live link"
+    },
+    {
+      "id": "live_agentguard",
+      "from": "portfolio",
+      "to": "agentguard",
+      "variant": "emphasis",
+      "citations": [
+        {
+          "path": "index.html",
+          "line": 55,
+          "end_line": 55
+        }
+      ]
+    },
+    {
+      "id": "live_actionflow",
+      "from": "portfolio",
+      "to": "actionflow",
+      "variant": "emphasis",
+      "citations": [
+        {
+          "path": "index.html",
+          "line": 67,
+          "end_line": 67
+        }
+      ]
+    },
+    {
+      "id": "live_businessflow",
+      "from": "portfolio",
+      "to": "businessflow",
+      "variant": "emphasis",
+      "citations": [
+        {
+          "path": "index.html",
+          "line": 79,
+          "end_line": 79
+        }
+      ]
+    },
+    {
+      "id": "code",
+      "from": "portfolio",
+      "to": "repos",
+      "label": "Source links",
+      "citations": [
+        {
+          "path": "index.html",
+          "line": 44,
+          "end_line": 44
+        },
+        {
+          "path": "index.html",
+          "line": 68,
+          "end_line": 68
+        }
+      ]
+    },
+    {
+      "id": "api_marketmesh",
+      "from": "marketmesh",
+      "to": "workers",
+      "citations": [
+        {
+          "path": "README.md",
+          "line": 16,
+          "end_line": 17
+        }
+      ],
+      "label": "HTTPS"
+    },
+    {
+      "id": "api_agentguard",
+      "from": "agentguard",
+      "to": "workers",
+      "citations": [
+        {
+          "path": "README.md",
+          "line": 16,
+          "end_line": 17
+        }
+      ]
+    },
+    {
+      "id": "api_actionflow",
+      "from": "actionflow",
+      "to": "workers",
+      "citations": [
+        {
+          "path": "README.md",
+          "line": 16,
+          "end_line": 17
+        }
+      ]
+    },
+    {
+      "id": "api_businessflow",
+      "from": "businessflow",
+      "to": "workers",
+      "citations": [
+        {
+          "path": "README.md",
+          "line": 16,
+          "end_line": 17
+        }
+      ]
+    },
+    {
+      "id": "store",
+      "from": "workers",
+      "to": "d1",
+      "label": "Records",
+      "citations": [
+        {
+          "path": "README.md",
+          "line": 18,
+          "end_line": 18
+        }
+      ]
+    },
+    {
+      "id": "candles",
+      "from": "workers",
+      "to": "binance",
+      "label": "MarketMesh only",
+      "citations": [
+        {
+          "path": "README.md",
+          "line": 19,
+          "end_line": 19
+        }
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "What this repository holds",
+      "items": [
+        "A static page and a README that link to four apps.",
+        "The app code lives in the app repositories."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Read before relying on it",
+      "items": [
+        "Backend boxes repeat the portfolio description and are not checked here.",
+        "Each app repository documents its own limits.",
+        "On the live ActionFlow site, clicking a sample card blanks the page."
+      ]
+    }
+  ]
+}
